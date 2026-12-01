@@ -21,6 +21,7 @@ vanessachaves-site/
 ├── styles/style.css    # cores, fontes e layout
 ├── scripts/app.js      # seções empilhadas e carrossel
 ├── assets/img/         # fotos, logo, capas dos carrosséis, favicon
+├── functions/index.js  # fora do Brasil, a página inicial abre em francês (Cloudflare)
 ├── build.mjs           # monta a pasta dist/ que vai ao ar
 ├── wrangler.jsonc      # projeto no Cloudflare Pages
 ├── sitemap.xml         # URL canônica pública

@@ -20,4 +20,6 @@ writeFileSync('dist/_headers', `/*
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 `);
+// A função que escolhe o idioma pelo país (functions/index.js) roda só na página inicial
+writeFileSync('dist/_routes.json', JSON.stringify({ version: 1, include: ['/'], exclude: [] }));
 console.log('dist pronta');

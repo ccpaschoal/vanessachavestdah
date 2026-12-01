@@ -269,7 +269,9 @@ main { padding-top: var(--nav); }
 /* Faixa no início: a consulta presencial é o destaque da versão em francês */
 .presentiel { display: grid; gap: 6px; padding: 14px 18px; background: var(--branco); color: var(--tinta); border-left: 10px solid var(--amarelo); font-size: var(--t-g); line-height: 1.4; width: fit-content; max-width: 100%; }
 .presentiel .h3 { color: var(--roxo-escuro); }
-@media (min-width: 821px) and (max-height: 820px) {
+@media (min-width: 821px) and (max-height: 960px) {
+  :lang(fr) .hero { --pad: 28px; padding-bottom: var(--pad); }
+  :lang(fr) .hero .lead { font-size: var(--t-g); }
   :lang(fr) .hero-txt { gap: 11px; }
   :lang(fr) .hero .h1 { font-size: clamp(1.8rem, min(3.8vw, 5.6vh), 3.2rem); }
   .presentiel { gap: 3px; padding: 10px 16px; }

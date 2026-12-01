@@ -204,6 +204,8 @@
   }));
   // BR / FR: a outra versão abre na mesma seção
   document.querySelectorAll('.idioma a').forEach((l) => l.addEventListener('click', () => {
+    // a escolha vale mais que o país (functions/index.js)
+    document.cookie = `idioma=${l.hreflang === 'fr' ? 'fr' : 'br'}; path=/; max-age=31536000; SameSite=Lax`;
     // seção que só existe num idioma indica em data-par a equivalente no outro
     const id = secoes[atual]?.dataset.par || secoes[atual]?.id;
     l.hash = id && id !== 'inicio' ? id : '';
