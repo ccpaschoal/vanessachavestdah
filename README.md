@@ -17,6 +17,7 @@ Site da **Vanessa Chaves** (@vanessachaves_tdah), orientadora parental em TDAH e
 ```
 vanessachaves-site/
 ├── index.html          # conteúdo do site
+├── fr/index.html       # versão em francês (toda mudança de texto vai nas duas páginas)
 ├── styles/style.css    # cores, fontes e layout
 ├── scripts/app.js      # seções empilhadas e carrossel
 ├── assets/img/         # fotos, logo, capas dos carrosséis, favicon
@@ -54,7 +55,7 @@ npm run deploy
 O endereço antigo (`ccpaschoal.github.io/vanessachavestdah/`) redireciona para o novo
 (`scripts/redireciona.js`); para isso o GitHub Pages precisa continuar ligado na `main`.
 
-O `build.mjs` monta a pasta `dist/` só com o que é público (`index.html`, `sitemap.xml`,
+O `build.mjs` monta a pasta `dist/` só com o que é público (`index.html`, `fr/`, `sitemap.xml`,
 `styles/`, `scripts/`, `assets/`) e gera o `_headers` (segurança e cache).
 O projeto no Cloudflare é configurado em `wrangler.jsonc`.
 

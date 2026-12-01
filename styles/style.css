@@ -98,15 +98,30 @@ p { margin: 0; max-width: 62ch; }
 .nav a.link:hover, .nav a.link.is-ativo { color: var(--roxo); }
 .nav .btn { padding: 0.7em 1.1em; font-size: var(--t-p); }
 .contador { font-family: var(--f-display); font-weight: 800; font-size: var(--t-p); color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+/* BR / FR: o idioma da página fica cheio; no celular aparece só o outro, para caber ao lado do nome */
+.idioma { display: flex; flex: none; border: 2px solid var(--roxo); }
+.idioma a { display: grid; place-items: center; min-width: 40px; min-height: 40px; font-family: var(--f-display); font-weight: 800; font-size: var(--t-p); letter-spacing: .06em; text-decoration: none; color: var(--roxo); transition: background-color .18s, color .18s; }
+.idioma a:hover, .idioma a[aria-current] { background: var(--roxo); color: var(--branco); }
+@media (pointer: coarse), (max-width: 600px) { .idioma a { min-width: 44px; min-height: 44px; } }
+@media (max-width: 440px) { .idioma a[aria-current] { display: none; } .idioma a { min-width: 40px; min-height: 40px; width: 40px; height: 44px; } .nav { gap: 8px; } .topo-in { gap: 8px; } }
+@media (max-width: 1100px) { .nav { gap: 12px; } }
+@media (max-width: 1060px) { .contador, .marca-tag { display: none; } .nav .link, .nav .btn span { white-space: nowrap; } }
+@media (min-width: 541px) and (max-width: 900px) { .marca-tag { display: block; } }
+/* Francês: um item a mais no menu, então o contador sai (a barra de progresso continua) */
+:lang(fr) .contador { display: none; }
+:lang(fr) .nav { gap: 14px; }
+:lang(fr) .nav .link, :lang(fr) .nav .btn span { white-space: nowrap; }
+@media (max-width: 1060px) { :lang(fr) .nav .link[href="#conteudos"] { display: none; } :lang(fr) .nav { gap: 10px; } }
 @media (max-width: 900px) { .nav a.link { display: none; } }
 @media (max-width: 600px) { .contador { display: none; } }
-@media (max-width: 440px) {
+@media (max-width: 540px) {
   .nav .btn span, .marca-tag { display: none; }
   .nav .btn { width: 44px; height: 44px; padding: 0; justify-content: center; }
   .nav .btn svg { width: 20px; height: 20px; }
   .marca { gap: 8px; }
   .marca-nome { white-space: nowrap; font-size: clamp(.86rem, 4.4vw, 1rem); }
 }
+@media (max-width: 359px) { .marca img { width: 36px; } .marca-nome { font-size: .76rem; } .topo { padding-inline: 12px; } }
 
 /* ── Seções ── */
 main { padding-top: var(--nav); }
@@ -243,6 +258,23 @@ main { padding-top: var(--nav); }
 .conteudos .cf { --cf: clamp(220px, min(32vw, 50vh), 400px); color: var(--roxo); }
 @media (max-width: 600px) { .conteudos .cf { --cf: min(66vw, 300px); } }
 .conteudos-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; }
+
+/* ── Consultas presenciais (só na versão em francês) ── */
+.consult { display: grid; gap: clamp(20px, 3vw, 32px); justify-items: start; }
+.consult .h2 { color: var(--roxo-escuro); }
+.consult .pilares { width: 100%; }
+.consult .pilar { background: var(--branco); color: var(--tinta); }
+.consult .pilar .marcador { color: var(--roxo-escuro); }
+.consult .horas { font-size: 1.1rem; }
+/* Faixa no início: a consulta presencial é o destaque da versão em francês */
+.presentiel { display: grid; gap: 6px; padding: 14px 18px; background: var(--branco); color: var(--tinta); border-left: 10px solid var(--amarelo); font-size: var(--t-g); line-height: 1.4; width: fit-content; max-width: 100%; }
+.presentiel .h3 { color: var(--roxo-escuro); }
+@media (min-width: 821px) and (max-height: 820px) {
+  :lang(fr) .hero-txt { gap: 11px; }
+  :lang(fr) .hero .h1 { font-size: clamp(1.8rem, min(3.8vw, 5.6vh), 3.2rem); }
+  .presentiel { gap: 3px; padding: 10px 16px; }
+}
+.consult .h3 { font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
 
 /* ── 7. Contato ── */
 .contato { display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: center; }

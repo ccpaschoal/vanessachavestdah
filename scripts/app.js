@@ -8,6 +8,7 @@
   /* Medidas do carrossel: o item da frente no meio, os vizinhos menores atrás */
   const CARROSSEL = { dist: [0, .56, .98, 1.3], escala: [1, .74, .56, .44], opac: [1, .92, .6, 0], brilho: [1, .72, .58, .5] };
   const renders = [];
+  const fr = root.lang === 'fr';
   const pad2 = (n) => String(n).padStart(2, '0');
 
   /* ── Títulos letra por letra ──
@@ -21,7 +22,7 @@
       [...node.childNodes].forEach((n) => {
         if (n.nodeType === Node.TEXT_NODE) {
           const frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach((part) => {
+          n.textContent.split(/([^\S\u00a0]+)/).forEach((part) => {
             if (!part) return;
             if (/^\s+$/.test(part)) { frag.append(' '); return; }
             const w = document.createElement('span');
@@ -53,7 +54,7 @@
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'cf-btn';
-    b.setAttribute('aria-label', dir < 0 ? 'Anterior' : 'Próximo');
+    b.setAttribute('aria-label', dir < 0 ? (fr ? 'Précédent' : 'Anterior') : (fr ? 'Suivant' : 'Próximo'));
     b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="${dir < 0 ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6'}"/></svg>`;
     return b;
   };
@@ -64,7 +65,7 @@
     const items = [...rail.querySelectorAll('.cf-item')];
     if (!items.length) return;
     cf.setAttribute('role', 'region');
-    cf.setAttribute('aria-roledescription', 'carrossel');
+    cf.setAttribute('aria-roledescription', fr ? 'carrousel' : 'carrossel');
 
     const rod = document.createElement('div');
     rod.className = 'cf-rodape';
@@ -200,6 +201,12 @@
     if (i < 0) return;
     e.preventDefault();
     vai(i);
+  }));
+  // BR / FR: a outra versão abre na mesma seção
+  document.querySelectorAll('.idioma a').forEach((l) => l.addEventListener('click', () => {
+    // seção que só existe num idioma indica em data-par a equivalente no outro
+    const id = secoes[atual]?.dataset.par || secoes[atual]?.id;
+    l.hash = id && id !== 'inicio' ? id : '';
   }));
   // Navegando com Tab: se o foco cair numa seção coberta, ela volta para a frente
   document.addEventListener('focusin', (e) => {
